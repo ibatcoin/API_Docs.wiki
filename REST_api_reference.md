@@ -7,7 +7,7 @@
 ##  接口列表
 | 接口数据类型 | 请求方法 | 类型     | 描述  | 需要验签  |子账号可用|
 | ------------ | ----- | ------ | ----- | ----- | ----|
-| 市场行情       | [GET /market/history/kline](#get-markethistorykline-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)  | GET | K线  | N |Y|
+| 市场行情       | [GET /v1/market/kline](#get-markethistorykline-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)  | GET | K线  | N |Y|
 | 市场行情       | [GET /market/detail/merged](#get-marketdetailmerged-%E8%8E%B7%E5%8F%96%E8%81%9A%E5%90%88%E8%A1%8C%E6%83%85ticker)  | GET | 滚动24小时交易和最优报价聚合行情(单个symbol)  | N |Y|
 | 市场行情       | [GET /market/tickers](#get-markettickers)  | GET | 全部symbol的交易行情 | N |Y|
 | 市场行情       | [GET /market/depth](#get-marketdepth-获取-market-depth-数据)  | GET | 市场深度行情（单个symbol） | N |Y|
