@@ -25,7 +25,7 @@ ak=b43d71a7fab782611e4861cbc3b6
 &signVersion=1
 &ts=1536652163791
 &order_id=1234567890
-&Signature=calculated value
+&sign=calculated value
 ```
 # 签名运算
 API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确保请求未被更改，我们会要求用户在每个请求中带上签名（行情 API 除外），来校验参数或参数值在传输途中是否发生了更改。
@@ -55,12 +55,6 @@ order_id=280819
 
 这些参数会被排序为：
 ```
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
-SignatureMethod=HmacSHA256
-SignatureVersion=2
-Timestamp=2017-05-11T15%3A19%3A30
-order-id=1234567890
-
 ak=b43d71a7fab782611e4861cbc3b6
 order_id=280819
 signMethod=md5
