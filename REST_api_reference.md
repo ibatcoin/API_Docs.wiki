@@ -1,36 +1,26 @@
 # API Reference
 
-``` 请务必在header中设置user agent为 'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36' ```
-
-``` symbol 规则： 基础币种+计价币种。如BTC/USDT，symbol为btcusdt；ETH/BTC， symbol为ethbtc。以此类推```
-
 ##  接口列表
-| 接口数据类型 | 请求方法 | 类型     | 描述  | 需要验签  |子账号可用|
-| ------------ | ----- | ------ | ----- | ----- | ----|
-| 市场行情       | [GET /v1/market/kline](#get-markethistorykline-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)  | GET | K线  | N |Y|
-| 市场行情       | [GET /market/detail/merged](#get-marketdetailmerged-%E8%8E%B7%E5%8F%96%E8%81%9A%E5%90%88%E8%A1%8C%E6%83%85ticker)  | GET | 滚动24小时交易和最优报价聚合行情(单个symbol)  | N |Y|
-| 市场行情       | [GET /market/tickers](#get-markettickers)  | GET | 全部symbol的交易行情 | N |Y|
-| 市场行情       | [GET /v1/market/getDepth](#get-marketdepth-获取-market-depth-数据)  | GET | 市场深度行情（单个symbol） | N |Y|
-| 市场行情       | [GET /market/trade](#get-markettrade-获取-trade-detail-数据)  | GET | 单个symbol最新成交记录 | N |Y|
-| 市场行情       | [GET /market/history/trade](#get-markethistorytrade-批量获取最近的交易记录)  | GET | 单个symbol批量成交记录 | N |Y|
-| 市场行情       | [GET /market/detail](#get-marketdetail-获取-market-detail-24小时成交量数据)  | GET | 滚动24小时交易聚合行情(单个symbol)  |N |Y|
-| 交易品种信息       | [GET /v1/common/symbols](#get-v1commonsymbols-查询pro站支持的所有交易对及精度)  | GET | 交易品种的计价货币和报价精度  |N |Y|
-| 交易品种信息       | [GET /v1/common/currencys](#get-v1commoncurrencys-查询pro站支持的所有币种)  | GET | 交易币种列表  |N |Y|
-| 系统信息       | [GET /v1/common/timestamp](#get-v1commontimestamp-查询系统当前时间)  | GET | 查询当前系统时间  |N |Y|
-|账户信息	|[GET /v1/account/accounts](#get-v1accountaccounts)|	GET| 查询用户的所有账户状态| Y|Y|
-|账户信息	|[GET /v1/account/accounts/{account-id}/balance](#get-v1accountaccountsaccount-idbalance-查询pro站指定账户的余额)|GET|	查询指定账户余额	|Y|Y|
-|交易	|[POST/v1/order/orders/place](#post-v1orderordersplace-pro站下单)|POST|	下单	|Y|Y|
-|交易	|[POST/v1/order/orders/{order-id}/submitcancel](#post-v1orderordersorder-idsubmitcancel--申请撤销一个订单请求)|POST|	按order-id撤销一个订单	|Y|Y|
-|交易	|[POST /v1/order/orders/batchcancel](#post-v1orderordersbatchcancel-批量撤销订单)|POST|	按order_id, 批量撤销订单（up to 50)	|Y|Y|
-|交易	|[POST /v1/order/orders/batchCancelOpenOrders](#post--v1orderbatchcancelopenorders--批量取消符合条件的订单)|POST|	按订单条件批量撤销订单（up to 100)	|Y|Y|
-|用户订单信息	|[GET /v1/order/orders/{order-id}](#get-v1orderordersorder-id-查询某个订单详情)|GET|根据order-id查询订单详情|Y|Y|
-|用户订单信息	|[GET /v1/order/orders/{order-id}/matchresults](#get-v1orderordersorder-idmatchresults--查询某个订单的成交明细)	|GET| 根据order-id查询订单的成交明细	|Y|Y|
-|用户订单信息	|[GET /v1/order/orders](#get-v1orderorders-查询当前委托历史委托)	|GET|查询用户当前委托、或历史委托订单 (up to 100)	|Y|Y|
-|用户订单信息	|[GET /v1/order/matchresults](#get-v1ordermatchresults-查询当前成交历史成交)	|GET|查询用户当前成交、历史成交|Y|Y|
-|用户订单信息	|[GET /v1/order/openOrders](#get-v1orderopenorders-获取所有当前帐号下未成交订单)	|GET|查询用户当前未成交订单 (up to 500)|Y|	Y|
-|充提币	|[POST /v1/dw/withdraw/api/create](#post-v1dwwithdrawapicreate-申请提现虚拟币)	|POST|申请提币|	Y|N|
-|充提币	|[POST /v1/dw/withdraw-virtual/{withdraw-id}/cancel](#post-v1dwwithdraw-virtualwithdraw-idcancel-申请取消提现虚拟币)|POST| 	撤销提币申请|Y|N|
-|充提币	|[GET /v1/query/deposit-withdraw](#get-v1querydeposit-withdraw-查询虚拟币充提记录)	|GET|查询充提记录|Y|N|
+| 接口数据类型 | 请求方法 | 类型     | 描述  | 需要验签  |
+| ------------ | ----- | ------ | ----- | ----- |
+| 市场行情       | [GET /v1/market/kline](#K线)  | GET | K线  | N |
+| 市场行情       | [GET /v1/market/merged](#滚动24小时交易和最优报价聚合行情(单个symbol))  | GET | 滚动24小时交易和最优报价聚合行情(单个symbol)  | N |
+| 市场行情       | [GET /v1/market/ticker](#全部symbol的交易行情)  | GET | 全部symbol的交易行情 | N |
+| 市场行情       | [GET /v1/market/getDepth](#市场深度)  | GET | 市场深度行情（单个symbol） | N |
+| 市场行情       | [GET /v1/market/trade](#单个symbol批量成交记录)  | GET | 单个symbol批量成交记录 | N |
+| 交易品种信息       | [GET /v1/common/symbol](#交易品种的计价货币和报价精度)  | GET | 交易品种的计价货币和报价精度  |N |
+| 交易品种信息       | [GET /v1/common/currency](#交易币种列表)  | GET | 交易币种列表  |N |
+| 系统信息       | [GET /v1/common/timestamp](#系统时间戳)  | GET | 查询当前系统时间  |N |
+|账户信息	|[GET /v1/account/balance](#查询指定账户余额)|GET|	查询指定账户余额	|Y|
+|交易	|[POST /v1/trade/place](#下单)|POST|	下单	|Y|
+|交易	|[POST /v1/trade/submitCancel](#撤销一个订单)|POST|	按order-id撤销一个订单	|Y|
+|用户订单信息	|[GET /v1/order/info](#查询订单详情)|GET|根据order_id查询订单详情|Y|
+|用户订单信息	|[GET /v1/order/certainMatchresults](#查询某个订单的成交明细)	|GET| 根据order_id查询订单的成交明细	|Y|
+|用户订单信息	|[POST  /v1/order/orders](#查询用户当前委托、或历史委托订单)	|POST |查询用户当前委托、或历史委托订单 (up to 100)	|Y|
+|用户订单信息	|[POST /v1/order/matchresults](#查询用户当前成交、历史成交)	|POST|查询用户当前成交、历史成交|Y|
+|充提币	|[POST /v1/withdraw/create](#申请提币)	|POST|申请提币|	Y|
+|充提币	|[POST /v1/withdraw/cancelWithdraw](#撤销提币申请)|POST| 	撤销提币申请|Y|
+|充提币	|[GET /v1/withdraw/queryDepositWithdraw](#查询充提币记录)	|GET|查询充提记录|Y|
 
 ## K线
 
