@@ -89,7 +89,7 @@
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status||是|[string]|ok,error|ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data||是|[object]|||
 |data>>depth|深度数据|是|[object]|||
 |data>>depth>>buy|买盘[成交价,成交量]|是|[array]||0.1|
@@ -139,9 +139,9 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
-|entrustType|下单类型1:限价交易2:市价交易|是|[int]|||
-|tradeType|买卖类型1:买2:卖|是|[int]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|tix_ibatcoin|
+|entrustType|下单类型1:限价交易2:市价交易|是|[int]|1,2|1|
+|tradeType|买卖类型1:买2:卖|是|[int]|1,2|1|
 |price|挂单价格 , 当 市价交易 时 此字段可以不传|是|[float]||12000|
 |amount|交易数量(注意:市价交易买入订单时这里表达的意思是买入需要花费主币种的数量 ,如 btc_ibatcoin 交易对,当 entrustType=2,tradeType =1 时,也就是市价交易买入,num=100 此时num表示用100个ibatcoin按当前市场价格买入btc,具体买入btc数量由后台计算得出)|是|[float]||100|
 
@@ -188,7 +188,7 @@
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status|请求处理结果|是|[string]||ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data|数据|是|[array]|||
 |data>>symbol|交易对|是|[string]||esm_ibatcoin|
 |data>>trade_price_decimal|价格精度|是|[string]||4|
@@ -238,7 +238,7 @@
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status|请求处理结果|是|[string]||ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data|数据|是|[array]||btc|
 
 **成功示例**：
@@ -291,7 +291,7 @@
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status|请求处理结果|是|[string]||ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data|数据|是|[array]|||
 |data>>symbol|交易对|是|[string]||esm_ibatcoin|
 |data>>new_price|最新价|是|[string]||0.002398|
@@ -342,7 +342,7 @@
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
 |symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|esm_ibatcoin|
-|size|查询的条数  默认是1|否|[string]|||
+|size|查询的条数  默认是1 |否|[string]|1-100|10|
 
 **返回参数**：
 
@@ -384,7 +384,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "base_symbol_error",
+    "errmsg": "invalid esm_ibatcoi"
+}
 ```
 ## 撤销一个订单
 
@@ -396,7 +400,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|order_id|订单ID|是|[string]|||
+|order_id|订单ID|是|[string]||280819|
 
 **返回参数**：
 
@@ -436,7 +440,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|id|提现ID|是|[string]|||
+|id|提现ID|是|[string]||587000|
 
 **返回参数**：
 
@@ -460,7 +464,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "order_orderstate_error",
+    "errmsg": "order_orderstate_error"
+}
 ```
 ## 查询充提币记录
 
@@ -472,20 +480,20 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|currency|币种|是|[string]|||
-|type|类型|是|[string]|deposit:充币,withdraw:提币||
-|fromid|查询起始 ID|否|[string]|||
-|size|查询记录大小|否|[string]|||
+|currency|币种|是|[string]|ibatcoin,btc,eusd...|ibatcoin|
+|type|类型|是|[string]|deposit:充币,withdraw:提币|withdraw|
+|fromid|查询起始 ID|否|[string]||588|
+|size|查询记录大小|否|[string]||10|
 
 **返回参数**：
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status|请求处理结果|是|[string]|ok|ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data|数据|是|[array]|||
-|data>>id|id|是|[number]|583|583|
+|data>>id|id|是|[number]||583|
 |data>>type|类型 |是|[string]|deposit:充币,withdraw:提币|withdraw|
-|data>>currency|币种|是|[string]|eth|eth|
+|data>>currency|币种|是|[string]||eth|
 |data>>tx_hash|交易哈希|是|[string]||0x464c30cd53d382f861e374807d11c30319c696c4ef5d34cd486b5360e441e8ac|
 |data>>amount|数量|是|[string]||0.20000000|
 |data>>address|地址|是|[string]||0xd682ea1e1490F1f862Ed9BBFD7d68bd407c7BbAa|
@@ -519,7 +527,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "invalid_parameter",
+    "errmsg": "invalid withdra"
+}
 ```
 ## 查询指定账户余额
 
