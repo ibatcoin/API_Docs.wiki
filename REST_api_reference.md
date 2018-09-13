@@ -456,7 +456,7 @@
 ```
 ## 查询充提币记录
 
-**请求协议|请求方式**：HTTP|GET
+**请求协议|请求方式**：HTTPS|GET
 
 **接口URL**：/v1/withdraw/queryDepositWithdraw
 
