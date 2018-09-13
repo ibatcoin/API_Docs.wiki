@@ -6,6 +6,5 @@ Welcome to the API_Docs wiki!
 
 * [REST API简介](https://github.com/ibatcoin/API_Docs/wiki/REST_introduction)<br>
 * [签名认证(重要，请仔细阅读)](https://github.com/ibatcoin/API_Docs/wiki/REST_authentication)<br>
-* [请求说明(一定要看)](https://github.com/ibatcoin/API_Docs/wiki/REST_request)<br>
 * [API Reference](https://github.com/ibatcoin/API_Docs/wiki/REST_api_reference)<br>
 * [错误代码](https://github.com/ibatcoin/API_Docs/wiki/REST_error_code)<br>
