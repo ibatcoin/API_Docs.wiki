@@ -543,13 +543,13 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|currency|币种     不传返回所有币种|是|[string]|||
+|currency|币种     不传返回所有币种|否|[string]|ibatcoin,btc,eusd...|ibatcoin|
 
 **返回参数**：
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status|请求处理结果|是|[string]||ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data|数据|是|[object]|||
 |data>>currency|币种|是|[string]||esm|
 |data>>coinAvailable|可用余额|是|[string]||2604480.00000000|
@@ -654,15 +654,15 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
-|tradeType|买卖类型:1 买,2 卖|否|[int]|||
-|entrustType|下单类型: 1 限价交易,2 市价交易|否|[int]|||
-|status|订单状态:tradeing 交易中,filled 已完成 canceled 已撤销|否|[string]|||
-|startDate|开始日期,格式yyyy-mm-dd|否|[string]|||
-|endDate|结束日期,格式yyyy-mm-dd|否|[string]|||
-|limit|查询记录大小,[1-100],默认10条|否|[string]|||
-|fromid|查询起始 ID|否|[string]|||
-|direct|查询方向,prev 向前，next 向后|否|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|ibatcoin_eusd|
+|tradeType|买卖类型:1 买,2 卖|否|[int]|1,2|1|
+|entrustType|下单类型: 1 限价交易,2 市价交易|否|[int]|1,2|1|
+|status|订单状态:tradeing 交易中,filled 已完成 canceled 已撤销|否|[string]|tradeing,filled,canceled |canceled |
+|startDate|开始日期,格式yyyy-mm-dd|否|[string]||2017-10-15|
+|endDate|结束日期,格式yyyy-mm-dd|否|[string]||2017-12-25|
+|limit|查询记录大小,[1-100],默认10条|否|[string]||10|
+|fromid|查询起始 ID|否|[string]||20556|
+|direct|查询方向,prev 向前，next 向后|否|[string]|prev,next |next |
 
 **返回参数**：
 
@@ -717,7 +717,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "base_date_error",
+    "errmsg": "invalid startDate"
+}
 ```
 ## 查询用户当前成交、历史成交
 
@@ -729,13 +733,13 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
-|tradeType|买卖类型:1 买,2 卖|否|[string]|||
-|startDate|开始日期,格式yyyy-mm-dd|否|[string]|||
-|endDate|结束日期,格式yyyy-mm-dd|否|[string]|||
-|limit|查询记录大小,[1-100],默认10条|否|[string]|||
-|fromid|查询起始 ID|否|[string]|||
-|direct|查询方向,prev 向前，next 向后|否|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|tix_ibatcoin|
+|tradeType|买卖类型:1 买,2 卖|否|[string]|1,2|2|
+|startDate|开始日期,格式yyyy-mm-dd|否|[string]||2018-08-14|
+|endDate|结束日期,格式yyyy-mm-dd|否|[string]||2018-08-18|
+|limit|查询记录大小,[1-100],默认10条|否|[string]|1-100|15|
+|fromid|查询起始 ID|否|[string]||2688|
+|direct|查询方向,prev 向前，next 向后|否|[string]|prev,next |next|
 
 **返回参数**：
 
@@ -782,7 +786,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "base_symbol_error",
+    "errmsg": "invalid tix_ibatcoi"
+}
 ```
 ## 查询订单详情
 
@@ -794,7 +802,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|order_id|订单ID|是||280819|
+|order_id|订单ID|是|string||280819|
 
 **返回参数**：
 
@@ -905,7 +913,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "base_symbol_error",
+    "errmsg": "invalid esm_ibatcoi"
+}
 ```
 ## 申请提币
 
@@ -917,9 +929,9 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|currency|资产类型|是|[string]|||
+|currency|资产类型|是|[string]|ibatcoin,,eth,btc|btc|
 |addr|提现地址|是|[string]|||
-|amount|提币数量|是|[string]|||
+|amount|提币数量|是|[string]||2|
 
 **返回参数**：
 
@@ -943,7 +955,11 @@
 
 
 ```
-
+{
+    "status": "error",
+    "errcode": "invalid_parameter",
+    "errmsg": "invalid sign"
+}
 ```
 ## 系统时间戳
 
@@ -955,7 +971,7 @@
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|data|时间戳|是|[string]|||
+|data|时间戳|是|[string]||1536719238665|
 
 **成功示例**：
 
