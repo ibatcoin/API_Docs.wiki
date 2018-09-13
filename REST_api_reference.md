@@ -78,8 +78,8 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|||
-|tradeType|买入卖出状态    1:全部  3:买入  4:卖出|是|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
+|tradeType|买入卖出状态    1:全部  3:买入  4:卖出|否|[string]|||
 
 **返回参数**：
 
@@ -131,7 +131,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
 |entrustType|下单类型1:限价交易2:市价交易|是|[int]|||
 |tradeType|买卖类型1:买2:卖|是|[int]|||
 |price|挂单价格 , 当 市价交易 时 此字段可以不传|是|[float]||12000|
@@ -333,7 +333,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]||esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|esm_ibatcoin|
 |size|查询的条数  默认是1|否|[string]|||
 
 **返回参数**：
@@ -634,7 +634,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
 |tradeType|买卖类型:1 买,2 卖|否|[int]|||
 |entrustType|下单类型: 1 限价交易,2 市价交易|否|[int]|||
 |status|订单状态:tradeing 交易中,filled 已完成 canceled 已撤销|否|[string]|||
@@ -709,7 +709,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
 |tradeType|买卖类型:1 买,2 卖|否|[string]|||
 |startDate|开始日期,格式yyyy-mm-dd|否|[string]|||
 |endDate|结束日期,格式yyyy-mm-dd|否|[string]|||
@@ -841,7 +841,7 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]||esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|esm_ibatcoin|
 
 **返回参数**：
 
@@ -899,7 +899,7 @@
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
 |currency|资产类型|是|[string]|||
 |addr|提现地址|是|[string]|||
-|num|提币数量|是|[string]|||
+|amount|提币数量|是|[string]|||
 
 **返回参数**：
 
