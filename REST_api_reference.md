@@ -32,14 +32,14 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]||esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|
-|period|K线类型  默认是5|否|[string]||1, 3, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440, 10080 (单位是分钟)|
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|esm_ibatcoin|
+|period|K线类型  默认是5|否|[string]|1, 3, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440, 10080 (单位是分钟)|10|
 
 **返回参数**：
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status|请求处理结果|是|[string]||ok|
+|status|请求处理结果|是|[string]|ok,error|ok|
 |data|KLine 数据    [时间戳,成交量,开盘价,最高价,最低价,收盘价]|是|[array]|||
 
 **成功示例**：
@@ -65,7 +65,11 @@
 **失败示例**：
 
 ```
-
+{
+    "status": "error",
+    "errcode": "base_symbol_error",
+    "errmsg": "invalid esm_ibatcoi"
+}
 ```
 
 ## 市场深度
@@ -78,14 +82,14 @@
 
 | 参数名 | 说明 | 必填 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...||
-|tradeType|买入卖出状态    1:全部  3:买入  4:卖出|否|[string]|||
+|symbol|交易对|是|[string]|esm_ibatcoin, tix_ibatcoin, ibatcoin_eusd ...|tix_ibatcoin|
+|tradeType|买入卖出状态    1:全部  3:买入  4:卖出|否|[string]|1,3,4|4|
 
 **返回参数**：
 
 | 参数名 | 说明 | 必含 | 类型 | 可能性 | 示例 |
 | :------------ | :------------ | :------------ | :------------ | :------------ | :------------ |
-|status||是|[string]||ok|
+|status||是|[string]|ok,error|ok|
 |data||是|[object]|||
 |data>>depth|深度数据|是|[object]|||
 |data>>depth>>buy|买盘[成交价,成交量]|是|[array]||0.1|
@@ -117,7 +121,11 @@
 
 **失败示例**：
 ```
-
+{
+    "status": "error",
+    "errcode": "invalid_parameter",
+    "errmsg": "invalid tradeType"
+}
 ```
 
 
